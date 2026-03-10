@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+.principal {
+    display: flex;
+    padding: 100px 100px;
+    gap: 200px;
+    background-color: #F5F7FA;
+    height: 600px;
+}
+
+.texto {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.principal h1 {
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.h1-grenn {
+    color:#4CAF4F;
+}
+
+.principal p {
+    color: #4D4D4D;
+    font-size: 20px;
+    padding-top:20px ;
+}
+
+.imagem img {
+    border-radius: 10px;
+    width: 550px;
+}
+
+.segunda {
+    padding: 50px 100px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.segunda h1 {
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.segunda ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.segunda ul li {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-size: 20px;
+    color: #4D4D4D;
+    font-weight: 600px;
+    text-align: center;
+
+    border: 2px solid black;
+    border-radius: 10px;
+    
+    transition: all 1s ease-in-out;
+
+    cursor: pointer;
+
+}
+
+.segunda ul li:hover {
+    scale: 1.05;
+    background-color: black;
+    color: white;
+
+}
+
+.terceira {
+    display: flex;
+    padding: 50px 100px;
+    gap: 50px;
+    background-color: #F5F7FA;
+}
+
+.terceira h1 {
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.terceira ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.terceira ul li {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-size: 20px;
+    color: #4D4D4D;
+    font-weight: 600px;
+    text-align: center;
+
+    border: 2px solid black;
+    border-radius: 10px;
+    
+    transition: all 1s ease-in-out;
+
+    cursor: pointer;
+
+}
+
+.terceira ul li:hover {
+    scale: 1.05;
+    background-color: black;
+    color: white;
+
+}
+
+.quarta {
+    display: flex;
+    padding: 50px 100px;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.quarta h1 {
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.quarta ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.quarta ul li {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-size: 20px;
+    color: #4D4D4D;
+    font-weight: 600px;
+    text-align: center;
+
+    border: 2px solid black;
+    border-radius: 10px;
+    
+    transition: all 1s ease-in-out;
+
+    cursor: pointer;
+
+}
+
+.quarta ul li:hover {
+    scale: 1.05;
+    background-color: black;
+    color: white;
+
+}
+
+.quinta {
+    display: flex;
+    padding: 50px 100px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-color: #F5F7FA;
+}
+
+.quinta h1 {
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.quinta ul {
+    display: flex;
+    flex-direction: row;
+    gap: 200px;
+
+}
+
+.quinta ul li {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    
+    transition: all 1s ease-in-out;
+
+    cursor: pointer;
+
+}
+
+.quinta ul li img {
+    width: 300px;
+}
+
+.quinta ul li:hover {
+    scale: 1.05;
+
+}

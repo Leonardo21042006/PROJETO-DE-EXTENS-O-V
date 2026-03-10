@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/headerAgendar.css">
+    <link rel="stylesheet" href="css/mainAgendar.css">
+    <link rel="stylesheet" href="css/footerAgendar.css">
+    <title>Agendar Atendimento</title>
+</head>
+<body>
+    <header>
+        <img src="img/242748783_986898628522747_797900270881147369_n.jpg" alt="">
+        <h1>SL Digital</h1>
+    </header>
+
+    <main>
+        <h2>Preencha o formulário para agendar seu atendimento.</h2>
+        <form id="formAgendamento">
+            <div class="input">
+                <label>Nome:</label>
+                <input type="text" required placeholder="Digite seu nome completo">
+            </div>
+
+            <div class="input">
+                <label>Email:</label>
+                <input type="email" required placeholder="exemplo@email.com">
+            </div>  
+
+            <div class="input">
+                <label>Telefone:</label>
+                <input type="tel" id="telefone" required placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="input">
+                <label>Data do atendimento:</label>
+                <input type="date" id="data" required>
+            </div>
+
+            <div class="input">
+                <label>Horário:</label>
+                <select id="horario" required>
+                    <option value="">Selecione uma data primeiro</option>
+                </select>
+            </div>
+
+            <button type="submit">Agendar Atendimento</button>
+        </form>
+    </main>
+
+    <footer>
+        <h3>Contatos</h3>
+        <nav>
+            <ul>
+                <li>
+                    <i class="fa-solid fa-envelope"></i>
+                    <a href="#emal"></a>
+                </li>
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    <a target="_blank" href="https://api.whatsapp.com/send?phone=5511964438318&text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es!"></a>
+                </li>
+                <li>
+                    <i class="fa-brands fa-instagram"></i>
+                    <div class="links">
+                        <a target="_blank"  href="https://www.instagram.com/sldigital_oficial/"></a>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div class="links">
+                    <a target="_blank"  href="https://www.google.com/maps/place/Av.+Alberto+J.+Byington,+12+-+Vila+Menck,+Osasco+-+SP,+06273-050/@-23.5027669,-46.7701955,17z/data=!3m1!4b1!4m6!3m5!1s0x94cefeebb086cb55:0x956056622fd9e48e!8m2!3d-23.5027669!4d-46.7701955!16s%2Fg%2F11c2191q6d?entry=ttu&g_ep=EgoyMDI1MDMxMS4wIKXMDSoJLDEwMjExNDUzSAFQAw%3D%3D"></a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+    const campoData = document.getElementById('data');
+    const campoHorario = document.getElementById('horario');
+    const form = document.getElementById('formAgendamento');
+
+    // 1. Bloquear datas passadas
+    const hoje = new Date().toISOString().split("T")[0];
+    campoData.setAttribute('min', hoje);
+
+    // 2. Horários: Segunda a Sexta, das 11h às 18h
+    const todosHorarios = ["11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+
+    // 3. Simulação de Ocupados
+    const ocupados = {
+        "2026-03-12": ["11:00", "14:00"], 
+        "2026-03-13": ["11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"] 
+    };
+
+    campoData.addEventListener('change', function() {
+        const dataObjeto = new Date(this.value + 'T00:00:00');
+        const diaSemana = dataObjeto.getDay(); 
+        const dataEscolhida = this.value;
+        const horasIndisponiveis = ocupados[dataEscolhida] || [];
+
+        campoHorario.innerHTML = '';
+
+        // VERIFICAÇÃO 1: Fim de semana (Vermelho)
+        if (diaSemana === 0 || diaSemana === 6) {
+            this.style.borderColor = "#ff4d4d";
+            this.style.backgroundColor = "#fff2f2";
+            campoHorario.innerHTML = '<option value="">❌ NÃO ATENDEMOS FIM DE SEMANA</option>';
+            campoHorario.style.borderColor = "#ff4d4d";
+            return;
+        }
+
+        // VERIFICAÇÃO 2: Lotado (Vermelho)
+        if (horasIndisponiveis.length >= todosHorarios.length) {
+            this.style.borderColor = "#ff4d4d";
+            this.style.backgroundColor = "#fff2f2";
+            campoHorario.innerHTML = '<option value="">❌ ESTE DIA ESTÁ LOTADO</option>';
+            campoHorario.style.borderColor = "#ff4d4d";
+        } 
+        
+        // VERIFICAÇÃO 3: Disponível (Verde)
+        else {
+            // Estilo VERDE
+            this.style.borderColor = "#28a745"; // Verde
+            this.style.backgroundColor = "#f1f9f1"; // Fundo verde clarinho
+            campoHorario.style.borderColor = "#28a745";
+
+            campoHorario.innerHTML = '<option value="">✅ HORÁRIOS DISPONÍVEIS</option>';
+
+            todosHorarios.forEach(hora => {
+                if (!horasIndisponiveis.includes(hora)) {
+                    const option = document.createElement('option');
+                    option.value = hora;
+                    option.textContent = hora;
+                    campoHorario.appendChild(option);
+                }
+            });
+        }
+    });
+
+    // Captura o envio do formulário
+document.getElementById('formAgendamento').addEventListener('submit', (e) => {
+    e.preventDefault(); // Impede a página de recarregar
+
+    // Captura os dados preenchidos nos campos pelo ID ou pelo Seletor
+    const nome = document.querySelector('input[placeholder="Digite seu nome completo"]').value;
+    const telefone = document.getElementById('telefone').value;
+    const dataBruta = document.getElementById('data').value;
+    const horario = document.getElementById('horario').value;
+
+    // Converte a data de AAAA-MM-DD para o formato brasileiro DD/MM/AAAA
+    const dataFormatada = dataBruta.split('-').reverse().join('/');
+
+    // Monta a mensagem detalhada
+    const mensagemSucesso = `✅ AGENDAMENTO SOLICITADO!
+
+👤 Nome: ${nome}
+📞 Telefone: ${telefone}
+📅 Data: ${dataFormatada}
+⏰ Horário: ${horario}
+
+Deseja confirmar o envio dos dados via WhatsApp?`;
+
+    // Mostra o alerta para o usuário
+    alert(mensagemSucesso);
+
+    // OPCIONAL: Enviar para o seu WhatsApp automaticamente após o OK
+    const meuNumero = "5511974767794"; 
+    const textoWhats = `Olá! Gostaria de confirmar meu agendamento:%0A%0A*Nome:* ${nome}%0A*Data:* ${dataFormatada}%0A*Horário:* ${horario}`;
+    window.open(`https://api.whatsapp.com/send?phone=${meuNumero}&text=${textoWhats}`, '_blank');
+});
+
+</script>
+
+    <script src="https://kit.fontawesome.com/40c7592513.js" crossorigin="anonymous"></script>
+  
+</body>
+</html>
